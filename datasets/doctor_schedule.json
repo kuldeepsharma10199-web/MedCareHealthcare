@@ -1,0 +1,125 @@
+{
+    "doctors": [
+        {
+            "doctor_id": "D001",
+            "name": "Dr. Doctor1",
+            "specialization": "Dermatology",
+            "available_slots": [
+                "10:00",
+                "11:00",
+                "14:00",
+                "15:00"
+            ],
+            "availability": "Available"
+        },
+        {
+            "doctor_id": "D002",
+            "name": "Dr. Doctor2",
+            "specialization": "General Medicine",
+            "available_slots": [
+                "10:00",
+                "11:00",
+                "14:00",
+                "15:00"
+            ],
+            "availability": "Available"
+        },
+        {
+            "doctor_id": "D003",
+            "name": "Dr. Doctor3",
+            "specialization": "Neurology",
+            "available_slots": [
+                "10:00",
+                "11:00",
+                "14:00",
+                "15:00"
+            ],
+            "availability": "Available"
+        },
+        {
+            "doctor_id": "D004",
+            "name": "Dr. Doctor4",
+            "specialization": "Dermatology",
+            "available_slots": [
+                "10:00",
+                "11:00",
+                "14:00",
+                "15:00"
+            ],
+            "availability": "Available"
+        },
+        {
+            "doctor_id": "D005",
+            "name": "Dr. Doctor5",
+            "specialization": "Neurology",
+            "available_slots": [
+                "10:00",
+                "11:00",
+                "14:00",
+                "15:00"
+            ],
+            "availability": "Available"
+        },
+        {
+            "doctor_id": "D006",
+            "name": "Dr. Doctor6",
+            "specialization": "Cardiology",
+            "available_slots": [
+                "10:00",
+                "11:00",
+                "14:00",
+                "15:00"
+            ],
+            "availability": "Available"
+        },
+        {
+            "doctor_id": "D007",
+            "name": "Dr. Doctor7",
+            "specialization": "General Medicine",
+            "available_slots": [
+                "10:00",
+                "11:00",
+                "14:00",
+                "15:00"
+            ],
+            "availability": "Available"
+        },
+        {
+            "doctor_id": "D008",
+            "name": "Dr. Doctor8",
+            "specialization": "Cardiology",
+            "available_slots": [
+                "10:00",
+                "11:00",
+                "14:00",
+                "15:00"
+            ],
+            "availability": "Available"
+        },
+        {
+            "doctor_id": "D009",
+            "name": "Dr. Doctor9",
+            "specialization": "General Medicine",
+            "available_slots": [
+                "10:00",
+                "11:00",
+                "14:00",
+                "15:00"
+            ],
+            "availability": "Available"
+        },
+        {
+            "doctor_id": "D010",
+            "name": "Dr. Doctor10",
+            "specialization": "Neurology",
+            "available_slots": [
+                "10:00",
+                "11:00",
+                "14:00",
+                "15:00"
+            ],
+            "availability": "Available"
+        }
+    ],
+    "last_updated": "2026-12-10T11:09:32.600327"
+}

@@ -1,0 +1,101 @@
+patient_id,age,gender,diagnosis,appointment_date
+P001,21,Other,Asthma,2026-12-13
+P002,46,Male,Arthritis,2026-12-17
+P003,29,Other,Heart Disease,2026-12-13
+P004,21,Male,Hypertension,2026-12-11
+P005,82,Other,Diabetes,2026-12-17
+P006,71,Male,Heart Disease,2026-12-16
+P007,18,Male,Arthritis,2026-12-18
+P008,61,Female,Hypertension,2026-12-23
+P009,61,Male,Diabetes,2026-12-16
+P010,30,Female,Asthma,2026-12-22
+P011,23,Other,Heart Disease,2026-12-18
+P012,66,Male,Migraine,2026-12-13
+P013,64,Other,Hypertension,2026-12-19
+P014,23,Other,Hypertension,2026-12-12
+P015,28,Male,Diabetes,2026-12-19
+P016,53,Female,Arthritis,2026-12-22
+P017,38,Female,Asthma,2026-12-21
+P018,52,Other,Arthritis,2026-12-16
+P019,39,Other,Arthritis,2026-12-12
+P020,38,Female,Heart Disease,2026-12-17
+P021,46,Other,Asthma,2026-12-18
+P022,47,Male,Asthma,2026-12-11
+P023,52,Male,Hypertension,2026-12-22
+P024,45,Other,Heart Disease,2026-12-20
+P025,76,Male,Asthma,2026-12-22
+P026,49,Other,Migraine,2026-12-14
+P027,72,Other,Heart Disease,2026-12-18
+P028,46,Male,Migraine,2026-12-21
+P029,29,Male,Diabetes,2026-12-25
+P030,38,Other,Heart Disease,2026-12-14
+P031,67,Female,Migraine,2026-12-12
+P032,85,Female,Migraine,2026-12-24
+P033,32,Other,Migraine,2026-12-10
+P034,61,Male,Asthma,2026-12-18
+P035,38,Female,Diabetes,2026-12-23
+P036,82,Male,Migraine,2026-12-18
+P037,56,Other,Migraine,2026-12-13
+P038,37,Female,Hypertension,2026-12-16
+P039,59,Female,Diabetes,2026-12-10
+P040,64,Female,Hypertension,2026-12-13
+P041,48,Other,Diabetes,2026-12-11
+P042,80,Male,Migraine,2026-12-12
+P043,34,Other,Heart Disease,2026-12-14
+P044,51,Other,Migraine,2026-12-15
+P045,45,Other,Arthritis,2026-12-23
+P046,57,Female,Arthritis,2026-12-16
+P047,74,Other,Heart Disease,2026-12-21
+P048,49,Male,Diabetes,2026-12-13
+P049,20,Other,Migraine,2026-12-20
+P050,46,Male,Diabetes,2026-12-17
+P051,47,Male,Diabetes,2026-12-11
+P052,27,Other,Hypertension,2026-12-20
+P053,80,Male,Migraine,2026-12-18
+P054,78,Male,Heart Disease,2026-12-14
+P055,42,Male,Diabetes,2026-12-23
+P056,63,Female,Heart Disease,2026-12-23
+P057,24,Other,Arthritis,2026-12-24
+P058,25,Female,Arthritis,2026-12-13
+P059,31,Male,Hypertension,2026-12-20
+P060,75,Male,Heart Disease,2026-12-16
+P061,53,Female,Hypertension,2026-12-15
+P062,74,Other,Diabetes,2026-12-12
+P063,19,Male,Hypertension,2026-12-11
+P064,70,Female,Heart Disease,2026-12-15
+P065,69,Male,Hypertension,2026-12-16
+P066,18,Female,Asthma,2026-12-22
+P067,54,Female,Arthritis,2026-12-24
+P068,37,Male,Asthma,2026-12-25
+P069,25,Other,Arthritis,2026-12-16
+P070,58,Male,Diabetes,2026-12-11
+P071,82,Other,Hypertension,2026-12-25
+P072,83,Male,Hypertension,2026-12-11
+P073,26,Other,Hypertension,2026-12-12
+P074,33,Other,Hypertension,2026-12-22
+P075,28,Female,Arthritis,2026-12-11
+P076,51,Male,Arthritis,2026-12-20
+P077,48,Female,Heart Disease,2026-12-20
+P078,56,Female,Asthma,2026-12-14
+P079,19,Female,Migraine,2026-12-12
+P080,27,Other,Hypertension,2026-12-13
+P081,34,Female,Diabetes,2026-12-18
+P082,65,Female,Hypertension,2026-12-17
+P083,56,Other,Arthritis,2026-12-24
+P084,56,Other,Diabetes,2026-12-10
+P085,51,Male,Diabetes,2026-12-14
+P086,52,Female,Migraine,2026-12-14
+P087,61,Male,Arthritis,2026-12-16
+P088,82,Female,Asthma,2026-12-18
+P089,29,Other,Heart Disease,2026-12-11
+P090,23,Male,Asthma,2026-12-18
+P091,51,Male,Arthritis,2026-12-14
+P092,72,Other,Diabetes,2026-12-24
+P093,27,Other,Hypertension,2026-12-13
+P094,65,Other,Migraine,2026-12-11
+P095,73,Male,Diabetes,2026-12-14
+P096,64,Male,Asthma,2026-12-19
+P097,49,Other,Diabetes,2026-12-16
+P098,70,Other,Arthritis,2026-12-21
+P099,48,Male,Hypertension,2026-12-14
+P100,21,Male,Arthritis,2026-12-23

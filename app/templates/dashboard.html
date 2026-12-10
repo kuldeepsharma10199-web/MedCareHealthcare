@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCare Healthcare Dashboard</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+        header {
+            background: #075985;
+            color: white;
+            padding: 22px 30px;
+        }
+        header h1 { margin: 0 0 6px; }
+        main { padding: 25px; max-width: 1400px; margin: auto; }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+        .card, .panel {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 8px #00000012;
+        }
+        .card h3 { margin: 0; color: #64748b; font-size: 14px; }
+        .number { font-size: 32px; font-weight: bold; color: #0369a1; margin-top: 12px; }
+        .panel { margin-bottom: 25px; overflow-x: auto; }
+        h2 { color: #075985; margin-top: 0; }
+        table { width: 100%; border-collapse: collapse; min-width: 550px; }
+        th, td { padding: 12px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+        th { background: #e0f2fe; }
+        .status { color: #15803d; font-weight: bold; }
+        footer { text-align: center; padding: 20px; color: #64748b; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>MedCare Healthcare Services</h1>
+    <p>Cloud-Based Healthcare Monitoring Dashboard</p>
+</header>
+
+<main>
+    <div class="cards">
+        <div class="card">
+            <h3>Total Patients</h3>
+            <div class="number">{{ stats.patients }}</div>
+        </div>
+        <div class="card">
+            <h3>Total Doctors</h3>
+            <div class="number">{{ stats.doctors }}</div>
+        </div>
+        <div class="card">
+            <h3>Available Doctors</h3>
+            <div class="number">{{ stats.available_doctors }}</div>
+        </div>
+        <div class="card">
+            <h3>IoT Vital Readings</h3>
+            <div class="number">{{ stats.iot_readings }}</div>
+        </div>
+    </div>
+
+    <section class="panel">
+        <h2>Patient Records (First 10)</h2>
+        <table>
+            <tr><th>Patient ID</th><th>Age</th><th>Gender</th><th>Diagnosis</th><th>Appointment</th></tr>
+            {% for p in patients %}
+            <tr>
+                <td>{{ p.patient_id }}</td>
+                <td>{{ p.age }}</td>
+                <td>{{ p.gender }}</td>
+                <td>{{ p.diagnosis }}</td>
+                <td>{{ p.appointment_date }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </section>
+
+    <section class="panel">
+        <h2>Doctor Availability</h2>
+        <table>
+            <tr><th>Doctor ID</th><th>Name</th><th>Specialization</th><th>Availability</th><th>Slots</th></tr>
+            {% for d in doctors %}
+            <tr>
+                <td>{{ d.doctor_id }}</td>
+                <td>{{ d.name }}</td>
+                <td>{{ d.specialization }}</td>
+                <td class="status">{{ d.availability }}</td>
+                <td>{{ d.available_slots | join(', ') }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </section>
+
+    <section class="panel">
+        <h2>Recent IoT Vital Readings</h2>
+        <table>
+            <tr><th>Device ID</th><th>Patient ID</th><th>Heart Rate</th><th>Blood Pressure</th><th>Oxygen Level</th></tr>
+            {% for r in readings %}
+            <tr>
+                <td>{{ r.device_id }}</td>
+                <td>{{ r.patient_id }}</td>
+                <td>{{ r.heart_rate }}</td>
+                <td>{{ r.blood_pressure }}</td>
+                <td>{{ r.oxygen_level }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </section>
+</main>
+
+<footer>MedCare Healthcare | AWS Cloud Deployment | Synthetic Demonstration Data</footer>
+</body>
+</html>

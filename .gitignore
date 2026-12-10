@@ -1,0 +1,21 @@
+# Secrets and credentials
+.env
+*.pem
+*.key
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Logs
+logs/
+*.log
+
+# AWS installer
+amazon-cloudwatch-agent.deb
+
+# Editor and OS
+.DS_Store
+.vscode/

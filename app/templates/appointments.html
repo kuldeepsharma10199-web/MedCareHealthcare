@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedCare Appointments</title>
+<style>
+body{font-family:Arial;background:#f3f6fb;padding:25px;color:#263445}
+.container{max-width:950px;margin:auto}
+.card{background:white;padding:24px;border-radius:12px;margin:20px 0}
+h1,h2{color:#176b87}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{font-weight:bold}
+select,input{width:100%;padding:11px;margin-top:7px;box-sizing:border-box}
+button,.back{background:#087e8b;color:white;padding:12px 20px;border:0;border-radius:6px;text-decoration:none;cursor:pointer}
+button{grid-column:1/-1}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px;border-bottom:1px solid #ddd}
+.message{background:#e5f7eb;padding:12px;margin:10px 0}
+@media(max-width:600px){form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>MedCare Teleconsultation</h1>
+<p>Book and manage patient consultations.</p>
+<a class="back" href="/">Back to Dashboard</a>
+
+<div class="card">
+<h2>Book an Appointment</h2>
+{% with messages = get_flashed_messages() %}
+{% for message in messages %}
+<div class="message">{{ message }}</div>
+{% endfor %}
+{% endwith %}
+
+<form method="POST">
+<div>
+<label>Patient</label>
+<select name="patient_id" required>
+<option value="">Select Patient</option>
+{% for patient in patients %}
+<option value="{{ patient.patient_id }}">{{ patient.patient_id }}</option>
+{% endfor %}
+</select>
+</div>
+<div>
+<label>Doctor</label>
+<select name="doctor_id" id="doctor" required>
+<option value="">Select Doctor</option>
+{% for doctor in doctors %}
+<option value="{{ doctor.doctor_id }}"
+data-slots='{{ doctor.available_slots | tojson }}'
+data-availability="{{ doctor.availability }}">
+{{ doctor.name }} - {{ doctor.specialization }}
+</option>
+{% endfor %}
+</select>
+</div>
+<div>
+<label>Consultation Date</label>
+<input type="date" name="appointment_date" id="appointment-date" required>
+</div>
+<div>
+<label>Available Time</label>
+<select name="appointment_time" id="time" required>
+<option value="">Select Doctor First</option>
+</select>
+</div>
+<button type="submit">Book Teleconsultation</button>
+</form>
+</div>
+
+<div class="card">
+<h2>Scheduled Appointments</h2>
+<div style="overflow-x:auto">
+<table>
+<thead>
+<tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th></tr>
+</thead>
+<tbody>
+{% for a in booked %}
+<tr>
+<td>{{ a.appointment_id }}</td>
+<td>{{ a.patient_id }}</td>
+<td>{{ a.doctor_name }}</td>
+<td>{{ a.appointment_date }}</td>
+<td>{{ a.appointment_time }}</td>
+<td>{{ a.status }}</td>
+</tr>
+{% else %}
+<tr><td colspan="6">No appointments booked yet.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<script>
+const doctor=document.getElementById("doctor");
+const time=document.getElementById("time");
+const date=document.getElementById("appointment-date");
+const now=new Date();
+date.min=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().split("T")[0];
+
+doctor.addEventListener("change",function(){
+time.innerHTML='<option value="">Select Time</option>';
+const selected=this.options[this.selectedIndex];
+if(!selected.value)return;
+if(selected.dataset.availability.toLowerCase()!=="available"){
+time.innerHTML='<option value="">Doctor unavailable</option>';
+return;
+}
+JSON.parse(selected.dataset.slots||"[]").forEach(slot=>{
+const option=document.createElement("option");
+option.value=slot;
+option.textContent=slot;
+time.appendChild(option);
+});
+});
+</script>
+</body>
+</html>

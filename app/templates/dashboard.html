@@ -43,9 +43,16 @@
     </style>
 </head>
 <body>
-<header>
-    <h1>MedCare Healthcare Services</h1>
-    <p>Cloud-Based Healthcare Monitoring Dashboard</p>
+<header style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+    <div>
+        <h1>MedCare Healthcare Services</h1>
+        <p>Cloud-Based Healthcare Monitoring Dashboard</p>
+    </div>
+    <form method="POST" action="{{ url_for('logout') }}">
+        <button type="submit" style="padding:10px 20px; background:white; color:#075985; border:0; border-radius:6px; cursor:pointer; font-weight:bold;">
+            Logout
+        </button>
+    </form>
 </header>
 
 <main>
@@ -115,6 +122,42 @@
             {% endfor %}
         </table>
     </section>
+
+    <section class="panel">
+        <h2>Patient Inflow Analytics</h2>
+        <p>Patient appointments grouped by date.</p>
+        <div id="inflow-chart"></div>
+        <script>
+        const inflowData = {{ patient_inflow | tojson }};
+        const chart = document.getElementById("inflow-chart");
+
+        if (inflowData.length === 0) {
+            chart.textContent = "No patient inflow data available.";
+        } else {
+            const maxCount = Math.max(...inflowData.map(x => x.count), 1);
+
+            inflowData.forEach(item => {
+                const row = document.createElement("div");
+                row.style.margin = "14px 0";
+
+                const label = document.createElement("div");
+                label.textContent = item.date + " — " + item.count + " patients";
+
+                const bar = document.createElement("div");
+                bar.style.height = "22px";
+                bar.style.width = (item.count / maxCount * 100) + "%";
+                bar.style.minWidth = "4px";
+                bar.style.background = "#0284c7";
+                bar.style.borderRadius = "4px";
+
+                row.appendChild(label);
+                row.appendChild(bar);
+                chart.appendChild(row);
+            });
+        }
+        </script>
+    </section>
+
 </main>
 
 <footer>MedCare Healthcare | AWS Cloud Deployment | Synthetic Demonstration Data</footer>
